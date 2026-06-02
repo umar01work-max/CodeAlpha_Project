@@ -37,18 +37,18 @@ def calculate_portfolio():
                 return None
             break
         if stock_name not in stock_prices:
-            print(f"❌ '{stock_name}' not found. Available stocks: {', '.join(stock_prices.keys())}")
+            print(f" '{stock_name}' not found. Available stocks: {', '.join(stock_prices.keys())}")
             continue
         try:
             quantity = float(input(f"Enter quantity for {stock_name}: "))
             if quantity < 0:
-                print("❌ Quantity cannot be negative!")
+                print(" Quantity cannot be negative!")
                 continue
             if quantity == 0:
-                print("❌ Quantity must be greater than 0!")
+                print(" Quantity must be greater than 0!")
                 continue
         except ValueError:
-            print("❌ Invalid input! Please enter a valid number.")
+            print(" Invalid input! Please enter a valid number.")
             continue
         if stock_name in portfolio:
             portfolio[stock_name] += quantity
@@ -91,14 +91,14 @@ def save_results(portfolio, total_investment):
             elif file_type == "csv":
                 save_to_csv(portfolio, total_investment)
             else:
-                print("❌ Invalid format! Please choose 'txt' or 'csv'.")
+                print(" Invalid format! Please choose 'txt' or 'csv'.")
                 continue
             break
         elif save_choice in ["no", "n"]:
             print("Results not saved.")
             break
         else:
-            print("❌ Invalid input! Please enter 'yes' or 'no'.")
+            print(" Invalid input! Please enter 'yes' or 'no'.")
 
 def save_to_txt(portfolio, total_investment):
     """Save portfolio to .txt file."""
@@ -129,7 +129,7 @@ def save_to_txt(portfolio, total_investment):
 
         print(f"✓ Results appended to '{filename}'")
     except Exception as e:
-        print(f"❌ Error saving file: {e}")
+        print(f" Error saving file: {e}")
 
 def save_to_csv(portfolio, total_investment):
     """Save portfolio to .csv file."""
@@ -160,7 +160,7 @@ def save_to_csv(portfolio, total_investment):
 
         print(f"✓ Results appended to '{filename}'")
     except Exception as e:
-        print(f"❌ Error saving file: {e}")
+        print(f" Error saving file: {e}")
 
 def main():
     """Main program flow."""
